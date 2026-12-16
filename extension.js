@@ -879,9 +879,12 @@ class OneByokProvider {
           const modelContextWindow =
             m.context_window ??
             m.max_context_length ??
+            m.max_input_tokens ??   // OpenAI / LiteLLM
             m.max_tokens ??
             m.n_ctx ??
             defaultMaxIn;
+          // Declared output limit (OpenAI / LiteLLM) overrides the generic 25% heuristic.
+          const modelMaxOut = m.max_output_tokens ?? Math.floor(modelContextWindow * 0.25);
           // Use model's declared context window, with a safety margin for output tokens
           const maxIn = Math.min(modelContextWindow, defaultMaxIn);
           const maxOut = Math.min(defaultMaxOut, Math.floor(modelContextWindow * 0.25));
